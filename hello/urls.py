@@ -6,5 +6,6 @@ app_name = "hello"
 # List of URL patterns for that can be accessed by the hello app
 urlpatterns = [
     path("", views.index, name="index"),
-    path("henri", views.henri, name="henri")
+    path("<str:name>", views.greet, name="greet"),
+    
 ]

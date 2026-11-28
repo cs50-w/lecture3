@@ -7,3 +7,6 @@ def index(request):
 
 def henri(request):
     return HttpResponse("Hello, Henri")
+
+def greet(request, name):
+    return HttpResponse(f"Hello, {name.capitalize()}")
