@@ -1,6 +1,12 @@
 from django.shortcuts import render
+from django import forms
 
 tasks = ["foo", "bar", "baz"]
+
+
+class NewTaskForm(forms.Form):
+    task =forms.CharField(label="New Task to enter")
+    priority = forms.IntegerField(label="Priority of the task", min_value=1, max_value=5)
 
 # Create your views here.
 def index(request):
@@ -8,4 +14,6 @@ def index(request):
         "tasks": tasks  })
 
 def add(request):
-    return render(request, "tasks/add.html")
+    return render(request, "tasks/add.html", {
+        "form": NewTaskForm()
+    })
