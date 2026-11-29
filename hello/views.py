@@ -8,5 +8,10 @@ def index(request):
 def henri(request):
     return HttpResponse("Hello, Henri")
 
-def greet(request, name):
+def greet_old(request, name):
     return HttpResponse(f"Hello, {name.capitalize()}")
+
+def greet(request, name):
+    return render(request, "hello/greet.html", {
+        "name": name.capitalize()
+    })
