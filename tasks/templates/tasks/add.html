@@ -2,7 +2,8 @@
 
 {% block body %}
     <h1>Add a task</h1>
-    <form>  
+    <form action="{% url 'tasks:add' %}" method="post">
+        {% csrf_token %}    
         <input type="text" name="task" placeholder="Enter a new task">
         <input type="submit" value="Add">
     </form>
