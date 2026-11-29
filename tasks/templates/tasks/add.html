@@ -2,8 +2,10 @@
 
 {% block body %}
     <h1>Add a task</h1>
-    <form>
+    <form>  
         <input type="text" name="task" placeholder="Enter a new task">
         <input type="submit" value="Add">
-
+    </form>
+    
+    <a href="{% url 'tasks:index' %}">Back to tasks</a> 
 {% endblock %}
